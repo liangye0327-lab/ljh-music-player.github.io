@@ -1,0 +1,230 @@
+body {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  /* 全局背景（使用高质量图片放在 img/ 下） */
+  background-image: url('../img/bg0.png');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  backdrop-filter: none; /* 取消模糊，保留清晰背景 */
+  overflow: hidden;
+}
+.upper-container {
+  width: 80%;
+  height: 80%;
+  padding-left: 10%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+/* 唱片 */
+.record-container {
+  width: 50%;
+  height: 100%;
+  margin-top: 5%;
+  float: left;
+}
+.record-bg {
+  width: 500px;
+  height: 500px;
+  background-color: black;
+  border-radius: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#record-img {
+  background-image: url('./../img/record0.jpg');
+  background-size: 100% 100%;
+  width: 250px;
+  height: 250px;
+  border-radius: 250px;
+}
+
+/* 歌曲名部分 */
+.introduction-container {
+  width: 50%;
+  height: 100%;
+  float: left;
+  /* 音乐名称垂直居中 */
+  display: flex;
+  align-items: center;
+}
+.text-container {
+  width: 80%;
+  padding-left: 20%;
+}
+.music-title {
+  color: white;
+  font-size: 4rem;
+}
+.author-container {
+  color: white;
+  font-size: 1.5rem;
+}
+
+/* 下半部分 */
+.bottom-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 80px; /* 固定高度，防止在不同屏幕上变得过高 */
+  padding: 0 47px;
+  z-index: 1000;
+}
+
+/* 进度条 */
+.progress {
+  width: 94%;
+  height: 3px;
+  background-color: #fff;
+  margin-bottom: 20px;
+}
+
+.progress-play {
+  height: 100%;
+  background-color: #ff6b6b;
+  width: 0;
+}
+
+/* 控制按钮 */
+.controls {
+  width: 94%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+/* 时间 */
+.timer-container {
+  color: white;
+  font-size: 1.3rem;
+}
+/* 中间按钮部分 */
+.center-container {
+  display: flex;
+  align-items: center;
+}
+.center-icon {
+  width: 30px;
+  height: 30px;
+  float: left;
+  margin: 0 8px;
+}
+.center-icon:hover {
+  opacity: 0.7;
+}
+.center-icon:active {
+  opacity: 0}
+.playMode {
+  background-image: url('./../img/mode1.png');
+  background-size: 100% 100%;
+}
+.beforeMusic {
+  background-image: url('./../img/上一首.png');
+  background-size: 100% 100%;
+}
+.playPause {
+  width: 50px;
+  height: 50px;
+  /*background-image: url('./../img/继续播放.png');
+  background-size: 100% 100%;*/
+}
+.icon-play {
+  background-image: url('./../img/继续播放.png');
+  background-size: 100% 100%;
+} 
+.icon-pause {
+  background-image: url('./../img/暂停.png');
+  background-size: 100% 100%;
+}
+.nextMusic {
+  background-image: url('./../img/下一首.png');
+  background-size: 100% 100%;
+}
+.volumn {
+  background-image: url('./../img/音量.png');
+  background-size: 100% 100%;
+}
+
+/* 右下角按钮 */
+.right-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.bottom-icon {
+  width: 30px;
+  height: 30px;
+  margin: 0 10px;
+}
+#MV {
+  background-image: url('./../img/MV.png');
+  background-size: 100% 100%;
+}
+#speed {
+  color: white;
+  font-size: 1.3rem;
+}
+#list {
+  background-image: url('./../img/列表.png');
+  background-size: 100% 100%;
+}
+
+.rotate-play {
+animation:rotateAni 10s
+infinite linear;
+animation-play-state:paused;
+animation-fill-mode:forwards;
+}
+@keyframes rotateAni {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 播放列表弹窗（最小样式） */
+.playlist {
+  position: fixed;
+  right: 20px;
+  bottom: 100px; /* 在底部控件上方显示 */
+  width: 320px;
+  max-height: 60vh;
+  overflow: auto;
+  background: rgba(0,0,0,0.85);
+  color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  padding: 8px 0;
+  z-index: 2000;
+  display: none;
+  font-size: 14px;
+}
+.playlist.show { display: block; }
+.playlist .playlist-header{ display:flex; align-items:center; justify-content:space-between; padding:8px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.playlist .playlist-header .title{ font-weight:600 }
+.playlist .playlist-close{ cursor:pointer; opacity:0.8 }
+.playlist .playlist-list{ list-style:none; margin:0; padding:6px }
+.playlist .playlist-item{ padding:10px 12px; cursor:pointer; border-radius:4px; margin:4px 8px; color:#fff }
+.playlist .playlist-item:hover{ background:rgba(255,255,255,0.04) }
+.playlist .playlist-item.active{ background:rgba(255,255,255,0.08); font-weight:700 }
+
+/* 透明遮罩：点击页面左侧或任意遮罩区域可关闭播放列表 */
+.playlist-overlay{
+  position: fixed;
+  inset: 0;
+  background: transparent; /* 透明遮罩，捕获点击事件 */
+  z-index: 1500; /* 在底部控件之上，但低于 .playlist (2000) */
+}
